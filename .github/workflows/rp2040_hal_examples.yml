@@ -5,7 +5,7 @@ env:
   TARGET: thumbv6m-none-eabi
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -20,9 +20,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libxml2-utils picotool
       - name: Test picotool
-        run: picotool info ${PACKAGE}/target/${TARGET}/debug/binary_info_demo -t elf -a | tee /dev/stderr | grep -q "rp2040-hal Binary Info Example"
+        run: picotool info ${PACKAGE}/target/${TARGET}/debug/binary_info_demo -t
+          elf -a | tee /dev/stderr | grep -q "rp2040-hal Binary Info Example"
   udeps:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -36,7 +37,7 @@ jobs:
         run: cd ${PACKAGE} && cargo udeps
   msrv:
     name: Verify build on MSRV
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -46,9 +47,9 @@ jobs:
       - name: Use older version of regex
         run: cd ${PACKAGE} && cargo update -p regex --precise 1.9.3
       - name: Build on MSRV
-        run: cd ${PACKAGE} && cargo build 
+        run: cd ${PACKAGE} && cargo build
   fmt:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     env:
       RUSTFLAGS: "-D warnings"
     steps:
@@ -59,7 +60,7 @@ jobs:
       - name: Check format
         run: cd ${PACKAGE} && cargo fmt -- --check
   clippy:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     env:
       RUSTFLAGS: "-D warnings"
     steps:
